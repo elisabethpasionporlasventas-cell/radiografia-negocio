@@ -283,9 +283,10 @@ async function syncCloud(which,manual=false){
  finally{cloudBusy[which]=false;if(mode===which)$('sendCloud').disabled=false;if(cloudAgain[which]){cloudAgain[which]=false;queueCloud(which)}}
 }
 const oldPersist=persist;persist=function(){oldPersist();if(mode)queueCloud(mode)};
-const oldStart=start;start=function(which){oldStart(which);const m=cloudMeta(which);$('cloudConsent').checked=!!m.accepted;cloudStatus(which,m.savedAt?'Último envío confirmado: '+new Date(m.savedAt).toLocaleString('es-ES')+'.':'Todavía no has enviado este expediente a Elisabeth.');$('sendCloud').disabled=!!cloudBusy[which]};
+const oldStart=start;start=function(which){oldStart(which);const m=cloudMeta(which);$('cloudConsent').checked=!!m.accepted;cloudStatus(which,m.savedAt?'Último envío confirmado: '+new Date(m.savedAt).toLocaleString('es-ES')+'.':'Todavía no has enviado este expediente a Elisabeth.');$('sendCloud').disabled=!!cloudBusy[which];if(m.accepted)queueCloud(which)};
 $('chooseDirection').onclick=()=>start('direction');$('chooseTeam').onclick=()=>start('team');
 $('sendCloud').onclick=()=>syncCloud(mode,true);
+$('cloudConsent').onchange=()=>{if(mode&&!$('cloudConsent').checked){cloudMeta(mode).accepted=false;storeCloud();clearTimeout(cloudTimers[mode]);cloudAgain[mode]=false;cloudStatus(mode,'Actualización automática pausada. Los datos ya enviados se conservan; para solicitar su supresión, contacta con Elisabeth.')}};
 window.addEventListener('online',()=>{if(mode)queueCloud(mode)});
 
 </script>
