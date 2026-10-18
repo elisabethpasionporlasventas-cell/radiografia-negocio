@@ -1,7 +1,7 @@
 // Fixed upstream; this route never accepts an arbitrary destination.
 export default async function handler(req,res){
  const action=String(req.query.action||'');
- if(!['save','upload','download','inbox'].includes(action)){res.status(404).json({error:'Ruta no válida'});return}
+ if(!['save','upload','download','inbox','export'].includes(action)){res.status(404).json({error:'Ruta no válida'});return}
  if(!['GET','POST'].includes(req.method)){res.status(405).end();return}
  const upstream=new URL('https://elisabethtchana.com/api/radiografia/'+action);
  for(const key of ['id','file','offset'])if(typeof req.query[key]==='string')upstream.searchParams.set(key,req.query[key]);
