@@ -58,7 +58,7 @@ nav button:hover{border-color:var(--copper);background:var(--soft)}nav button.ac
 <div class="card choice" id="chooseDirection"><b>Soy Dirección</b><p>Negocio, objetivos, números, clientes, organización, decisiones, evidencias y tu propio trabajo real.</p><button>Entrar como Dirección</button></div>
 <div class="card choice" id="chooseTeam"><b>Soy parte del equipo</b><p>Tu rol real, forma de trabajar, bloqueos, tareas, herramientas y registro de una semana real.</p><button>Entrar como Equipo</button></div>
 </div>
-<p class="note">Versión beta: puedes avanzar y guardar una copia en este dispositivo. Al pulsar «Enviar a Elisabeth», compartirás tus respuestas, archivos y audios para su revisión.</p>
+<p class="note">Puedes avanzar a tu ritmo y continuar más tarde. Cuando envíes tu Radiografía, Elisabeth recibirá tus respuestas y materiales para revisarlos contigo.</p>
 </section>
 
 <section id="workspace" class="hidden">
@@ -79,12 +79,72 @@ nav button:hover{border-color:var(--copper);background:var(--soft)}nav button.ac
 </section>
 
 <section class="step direction" data-title="2 · Negocio real">
-<h2>Clientes, ventas y funcionamiento real.</h2>
+<h2>Clientes, oferta, ventas y números.</h2>
+<p class="lead">No busco que prepares informes. Si un dato no lo sabes, dilo: también es información útil.</p>
+
 <div class="card">
+<h3>Modelo y foco</h3>
+<label>¿Qué parte de tu facturación viene de tu cliente más grande?</label>
+<select data-dir id="d_cliente_principal"><option value=""></option><option>Menos del 10 %</option><option>10–25 %</option><option>25–50 %</option><option>Más del 50 %</option><option>No lo sé</option></select>
+<label>Reparte aproximadamente tu facturación por líneas, productos o servicios.</label><textarea data-dir id="d_mix_facturacion" placeholder="Ej.: 60 % servicio A, 30 % B, 10 % C"></textarea>
+</div>
+
+<div class="card">
+<h3>Oferta, clientes y competencia</h3>
+<label>¿Qué es lo que más vendes? ¿Y qué te gustaría vender más?</label><textarea data-dir id="d_oferta_mix"></textarea>
+<label>¿Por qué te eligen a ti y no a otro? Si puedes, usa palabras que hayas oído a tus clientes.</label><textarea data-dir id="d_por_que_eligen"></textarea>
+<label>Describe 2 o 3 clientes que te gustaría tener más veces.</label><textarea data-dir id="d_clientes_ideales"></textarea>
+<label>¿Con quién te comparan tus clientes? ¿En qué te ganan y en qué les ganas?</label><textarea data-dir id="d_competencia"></textarea>
+</div>
+
+<div class="card">
+<h3>Marca, posicionamiento y comunicación</h3>
+<label>¿Con qué 3 palabras crees que describen hoy tu negocio?</label><input data-dir id="d_marca_hoy">
+<label>¿Con qué 3 palabras te gustaría que lo describieran?</label><input data-dir id="d_marca_deseada">
+<label>¿Tienes logo, colores y tipografías definidos?</label>
+<select data-dir id="d_identidad"><option value=""></option><option>Sí, y los uso siempre</option><option>Sí, pero no siempre</option><option>No</option></select>
+<label>Enlaces que utilizas: web, Instagram, Google u otros.</label><textarea data-dir id="d_canales"></textarea>
+<label>¿Quién publica, cada cuánto y qué es lo que más cuesta mantener?</label><textarea data-dir id="d_comunicacion"></textarea>
+</div>
+
+<div class="card">
+<h3>Captación, venta y fidelización</h3>
 <label>Piensa en tus últimos 10 clientes. ¿Cómo llegaron?</label><textarea data-dir id="d_captacion"></textarea>
+<label>Más o menos, ¿cuántas consultas nuevas recibes al mes?</label><input data-dir id="d_consultas_mes" placeholder="Número aproximado o No lo sé">
 <label>¿Qué ocurre desde que alguien dice «me interesa» hasta que compra o se pierde?</label><textarea data-dir id="d_conversion"></textarea>
+<label>¿Cuántos presupuestos haces al mes y cuántos se cierran?</label><input data-dir id="d_presupuestos_cierres" placeholder="Ej.: 20 presupuestos / 8 cierres / No lo sé">
+<label>¿Cuánto tardas normalmente en responder una consulta nueva?</label>
+<select data-dir id="d_tiempo_respuesta"><option value=""></option><option>El mismo día</option><option>1–2 días</option><option>Más de 2 días</option><option>Depende</option></select>
+<label>¿Qué haces cuando alguien no contesta a un presupuesto?</label>
+<select data-dir id="d_seguimiento"><option value=""></option><option>Nada</option><option>Un mensaje</option><option>Varios seguimientos</option><option>Depende</option></select>
+<label>¿Qué objeciones escuchas más?</label><textarea data-dir id="d_objeciones"></textarea>
 <label>¿Qué hacéis después de vender para que vuelva, renueve o compre más?</label><textarea data-dir id="d_postventa"></textarea>
+<label>¿Pides reseñas?</label><select data-dir id="d_resenas"><option value=""></option><option>Siempre</option><option>A veces</option><option>Nunca</option></select>
+<label>Más o menos, ¿qué parte de tus clientes repite o te recomienda?</label><select data-dir id="d_repeticion"><option value=""></option><option>Casi nadie</option><option>Algunos</option><option>La mitad</option><option>La mayoría</option><option>No lo sé</option></select>
+</div>
+
+<div class="card">
+<h3>Precios, márgenes y rentabilidad</h3>
+<label>¿Sabes cuánto ganas realmente con cada producto o servicio después de sus costes?</label><select data-dir id="d_margen_conocido"><option value=""></option><option>Sí</option><option>Más o menos</option><option>No</option></select>
+<label>¿Qué línea crees que te deja más dinero?</label><input data-dir id="d_linea_rentable">
+<label>¿Haces descuentos? ¿Quién los decide?</label><select data-dir id="d_descuentos"><option value=""></option><option>Nunca</option><option>A veces, decido yo</option><option>A veces, decide otra persona</option><option>A menudo</option></select>
+</div>
+
+<div class="card">
+<h3>Caja, control económico y previsión</h3>
+<p class="note">Aquí no hacemos contabilidad. Quiero saber si puedes ver lo que tienes hoy y anticipar lo que viene.</p>
+<label>¿Sabes cuánto dinero tiene hoy el negocio realmente disponible para operar?</label><select data-dir id="d_caja_disponible"><option value=""></option><option>Sí</option><option>Aproximadamente</option><option>No</option></select>
+<label>¿Tienes identificados los cobros pendientes y los pagos que vienen en las próximas semanas?</label><select data-dir id="d_cobros_pagos"><option value=""></option><option>Sí, ambos</option><option>Solo cobros</option><option>Solo pagos</option><option>No</option></select>
+<label>¿Con cuánta antelación puedes prever si vas a tener tensión de caja?</label><select data-dir id="d_horizonte_caja"><option value=""></option><option>Más de 3 meses</option><option>1–3 meses</option><option>Menos de 1 mes</option><option>No hago previsión</option></select>
+<label>¿Haces una previsión de ingresos y gastos?</label><select data-dir id="d_forecast"><option value=""></option><option>Mensual</option><option>Trimestral</option><option>Solo cuando hace falta</option><option>Nunca</option></select>
+<label>¿Comparas después lo previsto con lo que realmente ocurrió?</label><select data-dir id="d_forecast_real"><option value=""></option><option>Siempre</option><option>A veces</option><option>Nunca</option></select>
+<label>¿Tienes dinero apartado para impuestos, imprevistos u otros compromisos conocidos?</label><select data-dir id="d_reservas"><option value=""></option><option>Sí</option><option>En parte</option><option>No</option><option>No lo sé</option></select>
+</div>
+
+<div class="card">
+<h3>Organización, capacidad y datos</h3>
 <label>¿Qué cosas importantes se paran o retrasan si tú no estás?</label><textarea data-dir id="d_dependencia"></textarea>
+<label>¿Con qué gestionas clientes y seguimientos?</label><input data-dir id="d_herramientas" placeholder="CRM, Excel/Sheets, WhatsApp, libreta…">
 <label>¿Qué números miras hoy para saber si el negocio va bien?</label><textarea data-dir id="d_kpis"></textarea>
 </div>
 </section>
@@ -185,10 +245,10 @@ nav button:hover{border-color:var(--copper);background:var(--soft)}nav button.ac
 </section>
 
 <section class="step common" data-title="6 · Expediente">
-<h2>Expediente de prueba</h2>
+<h2>Tu expediente</h2>
 <div class="card"><div class="metric"><div><b id="mAnswers">0</b><br><span class="note">respuestas</span></div><div><b id="mFiles">0</b><br><span class="note">archivos</span></div><div><b id="mAudios">0</b><br><span class="note">audios</span></div><div><b id="mActs">0</b><br><span class="note">actividades</span></div></div>
-<p id="summary"></p><div class="actions"><button id="exportBtn">Exportar expediente (.json)</button><button id="clearBtn" class="ghost">Borrar esta prueba</button></div>
-<p class="note">Revisa tus respuestas y pulsa «Enviar a Elisabeth» para compartir este expediente. El JSON es una copia adicional de las respuestas; los materiales se envían con el botón de abajo.</p></div>
+<p id="summary"></p><div class="actions"><button id="exportBtn">Exportar expediente (.json)</button><button id="clearBtn" class="ghost">Borrar datos de este dispositivo</button></div>
+<p class="note">Revisa tus respuestas y pulsa «Enviar a Elisabeth» para compartir este expediente. Puedes guardar también una copia de tus respuestas en JSON si la necesitas.</p></div>
 </section>
 <section class="card cloud-panel" aria-label="Enviar expediente a Elisabeth">
 <h3>Comparte tu radiografía con Elisabeth</h3>
@@ -201,7 +261,7 @@ nav button:hover{border-color:var(--copper);background:var(--soft)}nav button.ac
 </section>
 </main><footer class="site-footer"><span>© 2026 Elisabeth Tchana · Consultoría de negocio</span><a href="https://elisabethtchana.com/">Claridad para decidir. Estrategia para avanzar. ↗</a></footer>
 <script>
-const SKEY='et_radiografia_v04_state', DBNAME='et_radiografia_v04_files';
+const SKEY='et_radiografia_v07_state', DBNAME='et_radiografia_v07_files';
 let all=JSON.parse(localStorage.getItem(SKEY)||'{"direction":{"answers":{},"activities":[]},"team":{"answers":{},"activities":[],"style":{}}}');
 let mode=null,current=0,db=null,recorder=null,chunks=[];
 const $=id=>document.getElementById(id);
